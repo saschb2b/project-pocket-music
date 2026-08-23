@@ -1,11 +1,28 @@
 # Roadmap
 
+## Decisions taken
+
+- **First shipping target is a PortMaster port on ROCKNIX** (aarch64, current
+  SDL2). One package also covers muOS, Knulli, ArkOS and AmberELEC. MinUI paks
+  and the SDL 1.2 backend for the Miyoo Mini come after.
+- **Staying design-only until the design is settled.** No C, no toolchain
+  dependency. Iteration happens in the mockup renderer, which is fast enough to
+  actually explore with.
+
 ## Now — design exploration (this branch)
 
-Platform survey, architecture decision, design language, and a mockup renderer
-that emits true-resolution PNGs for four panel geometries.
+Platform survey, architecture decision, design language, eight screens and four
+motion studies across four panel geometries.
 
-## Next — blocked on a toolchain
+Remaining design work before any C is written:
+
+- search, with an on-screen keyboard driven by a d-pad
+- settings, including the accent picker
+- songs list with jump-to-letter, which is the hard case at 5,000 tracks
+- empty, scanning and error states
+- boot/splash
+
+## Later — blocked on a toolchain
 
 There is no C compiler on the authoring machine. Docker Desktop is installed
 but its engine is not running and no WSL distribution is registered, so the

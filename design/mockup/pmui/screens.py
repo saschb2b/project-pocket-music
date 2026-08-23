@@ -192,6 +192,48 @@ def _np_text(c, x, y, w, album, track, index=0, shuffle=False, repeat=False,
              c.f("micro"), c.p["accent"], spacing=c.px(2))
 
 
+# ------------------------------------------------------------- playlists ---
+def playlists(c, selected=1):
+    dev = c.dev
+    status_bar(c)
+    top = pivot_row(c, active=2)
+    rows = [(name, f"{n} songs · {fx.duration_long(secs)}", "")
+            for name, n, secs in fx.PLAYLISTS]
+
+    if dev.layout == "square":
+        list_w = dev.w - 2 * c.M
+    else:
+        split = int(dev.w * (0.58 if dev.layout == "standard" else 0.52))
+        list_w = split - c.M - c.px(16)
+        _playlist_panel(c, split, top, selected)
+
+    row_h = c.t(46)
+    list_rows(c, c.M, top, list_w, rows, selected, row_h=row_h)
+    legend(c, [("A", "play"), ("B", "back"), ("X", "edit")])
+    return c.img
+
+
+def _playlist_panel(c, x, y, selected):
+    """A playlist has no cover, so it gets a 2x2 mosaic of what is in it."""
+    panel_w = c.dev.w - x - c.M
+    size = min(panel_w, c.px(196))
+    half = (size - c.px(4)) // 2
+    picks = fx.ALBUMS[selected:selected + 4] or fx.ALBUMS[:4]
+    while len(picks) < 4:
+        picks.append(fx.ALBUMS[len(picks)])
+    for i, a in enumerate(picks[:4]):
+        art_card(c, a.seed, (x + (i % 2) * (half + c.px(4)),
+                             y + (i // 2) * (half + c.px(4))), half,
+                 radius=c.px(2), with_shadow=False)
+    name, n, secs = fx.PLAYLISTS[selected]
+    ty = y + size + c.px(18)
+    text(c.img, (x, ty), ellipsize(name, c.f("title"), panel_w),
+         c.f("title"), c.p["text_1"])
+    text(c.img, (x, ty + c.t(32)), f"{n} songs", c.f("item_sub"), c.p["text_2"])
+    text(c.img, (x, ty + c.t(52)), fx.duration_long(secs), c.f("label"),
+         c.p["text_3"])
+
+
 # ------------------------------------------------------------- quickplay ---
 def quickplay(c):
     dev = c.dev
@@ -231,9 +273,13 @@ def quickplay(c):
     return c.img
 
 
+from .gallery import GALLERY  # noqa: E402
+
 SCREENS = {
     "quickplay": quickplay,
     "artists": library_artists,
     "album": album_view,
     "nowplaying": now_playing,
+    "playlists": playlists,
+    **GALLERY,
 }

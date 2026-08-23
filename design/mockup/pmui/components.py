@@ -65,16 +65,32 @@ def status_bar(c, clock="9:41", battery=0.72, playing=True):
                        px_ + i * c.px(4) + c.px(2), y + c.px(12)), c.p["accent"])
 
 
-def pivot_row(c, active=1, y=None):
-    """Oversized Zune pivot words; the active one anchored at the left margin."""
+def _lerp_col(a, b, t):
+    a = rgba(a); b = rgba(b)
+    return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(4))
+
+
+def pivot_row(c, active=1, y=None, phase=0.0):
+    """Oversized Zune pivot words; the active one anchored at the left margin.
+
+    `phase` in [0,1] animates the slide toward `active + 1`: the row shifts left
+    by one word and the highlight hands off. This is the signature Zune motion.
+    """
     dev, img = c.dev, c.img
     fp = c.f("pivot")
     y = y if y is not None else c.px(84)
     gap = c.px(34)
     x = c.M
+    if phase and active + 1 < len(PIVOTS):
+        x -= phase * (measure(PIVOTS[active], fp) + gap)
     for i in range(active, len(PIVOTS)):
         wname = PIVOTS[i]
-        col = c.p["text_1"] if i == active else c.p["text_4"]
+        if i == active:
+            col = _lerp_col(c.p["text_1"], c.p["text_4"], phase)
+        elif i == active + 1:
+            col = _lerp_col(c.p["text_4"], c.p["text_1"], phase)
+        else:
+            col = c.p["text_4"]
         text(img, (x, y), wname, fp, col, anchor="ls")
         x += measure(wname, fp) + gap
         if x > dev.w:

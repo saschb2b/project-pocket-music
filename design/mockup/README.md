@@ -13,7 +13,14 @@ python render.py --device miyoomini --screen nowplaying
 python render.py --accent blue --sheet
 ```
 
-Output lands in `../out/`. Requires Pillow.
+Motion studies render frame sequences as animated GIF and WebP:
+
+```bash
+python motion.py                        # all studies, miyoomini
+python motion.py --device cube --study flick
+```
+
+Output lands in `../out/` and `../out/motion/`. Requires Pillow.
 
 Fonts come from `%WINDIR%\Fonts` by default; override with `PM_FONT_DIR`. The
 mockups use Segoe UI, which is not redistributable — the shipping font is
@@ -28,7 +35,9 @@ Selawik, which is metric-compatible, so layouts transfer unchanged.
 | `pmui/art.py` | procedural album art, a pure function of a seed string |
 | `pmui/fixtures.py` | the fake library, including deliberately hostile metadata |
 | `pmui/components.py` | status bar, pivot header, list rows, progress, legend |
-| `pmui/screens.py` | the four screen compositions |
+| `pmui/screens.py` | quickplay, artists, album, now playing, playlists |
+| `pmui/gallery.py` | Cover Flow, lock screen, queue |
+| `motion.py` | transition studies, easing curves, GIF/WebP export |
 
 ## Constraints it respects
 

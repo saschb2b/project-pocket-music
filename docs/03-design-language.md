@@ -105,16 +105,52 @@ face buttons, and the legend is also where per-screen verbs are discoverable.
 | `artists` | library browse, split pane with context panel |
 | `album` | track list with numbers, durations, album metadata |
 | `nowplaying` | full-bleed blurred art, hero title, scrubber, queue position |
+| `playlists` | playlists with a 2x2 cover mosaic, since a playlist has no art |
+| `coverflow` | the album carousel — see below |
+| `queue` | what is playing and what is next |
+| `lock` | screen-on-but-idle: large clock, minimal lit pixels |
+
+### Cover Flow
+
+The iPod Classic centrepiece, and the one place this design spends real fill
+rate. Side covers are horizontally squashed to fake a Y-axis rotation and dimmed
+with distance — both cheap on a software blitter, unlike real perspective — and
+each carries a flipped, fading reflection.
+
+It stays affordable because a slot sprite depends only on its cover and its
+distance from centre. Offsets are quantised to eighths, so an entire flick is
+drawn from a cache of at most a few dozen sprites rather than resampling per
+frame.
 
 ## Motion
 
-Not yet in the mockups, and deliberately budgeted rather than assumed. On the
-Miyoo Mini animation is capped at 30 fps over dirty rectangles:
+Rendered as frame sequences by `design/mockup/motion.py`, at the frame rate the
+device would actually hit. Animation is capped at 30 fps over dirty rectangles,
+and nothing exceeds ~350 ms — past that a d-pad UI starts to feel like it is
+lagging the input. The house easing curve is cubic ease-out: fast departure,
+soft landing.
 
-- pivot changes slide horizontally, ~180 ms
-- list selection moves instantly; the context panel cross-fades, ~120 ms
-- track changes cross-fade the backdrop, ~250 ms
-- long labels marquee only when selected, after a 1.2 s dwell
+| Study | What moves | Duration |
+|---|---|---|
+| `pivot` | header slides one word, content crossfades underneath | 330 ms |
+| `drilldown` | content slides in from the right, old fades out | 270 ms |
+| `flick` | Cover Flow carousel, backdrop crossfade, caption dip | 370 ms |
+| `open` | now playing settles in from 4% oversize — a lift, not a zoom | 270 ms |
+
+Two rules came out of actually watching these rather than specifying them:
+
+**The pivot header is not part of the crossfade.** It slides continuously while
+the content swaps underneath. Fading the header along with everything else makes
+the transition read as two screens trading places; keeping it moving makes it
+read as one surface panning.
+
+**Centred text dips, it does not crossfade.** Two centred strings at 50% opacity
+each overlap into unreadable mush. The Cover Flow caption fades fully out over
+the first half of the flick and the new one fades in over the second.
+
+Still to specify: list selection moves instantly while the context panel
+crossfades (~120 ms), and long labels marquee only when selected, after a 1.2 s
+dwell.
 
 ## What is deliberately absent
 
