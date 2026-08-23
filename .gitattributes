@@ -1,0 +1,8 @@
+# Shell scripts must keep LF endings or the shebang breaks on Linux,
+# which is where every target device runs.
+*.sh text eol=lf
+
+# Generated renders are binary; never touch their bytes.
+*.png binary
+*.gif binary
+*.webp binary
