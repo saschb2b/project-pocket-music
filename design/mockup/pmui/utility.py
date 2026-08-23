@@ -7,8 +7,8 @@ d-pad, and telling the user something useful when there is no music yet.
 from PIL import Image
 
 from . import fixtures as fx
-from .components import (art_card, legend, list_rows, pivot_row, progress,
-                         section_label, status_bar)
+from .components import (art_card, fav_badge, legend, list_rows, pivot_row,
+                         progress, section_label, status_bar)
 from .draw import ellipsize, font, measure, paste, rect, rgba, text
 from .theme import ACCENTS
 
@@ -117,7 +117,7 @@ def _wide_key(c, x, y, w, h, label, sel):
 
 
 # ------------------------------------------------------------------- songs ---
-def songs(c, selected=6, scanning=False, jump=None):
+def songs(c, selected=40, scanning=False, jump=None):
     dev = c.dev
     status_bar(c)
     top = pivot_row(c, active=1)
@@ -148,6 +148,8 @@ def songs(c, selected=6, scanning=False, jump=None):
         title = ellipsize(t.title, ft, avail)
         text(c.img, (c.M, y), title, ft,
              c.p["text_1"] if sel else c.p["text_2"])
+        if fx.is_favourite(t):
+            fav_badge(c, c.M + list_w - c.px(50), y + c.t(5), True)
         used = measure(title, ft) + c.px(10)
         if used < avail - c.px(40):
             text(c.img, (c.M + used, y + c.t(6)),
@@ -158,7 +160,7 @@ def songs(c, selected=6, scanning=False, jump=None):
                 fx.bucket(window[selected - start][0].title))
     if jump:
         _jump_overlay(c, jump)
-    legend(c, [("A", "play"), ("B", "back"), ("L/R", "jump letter")])
+    legend(c, [("A", "play"), ("L/R", "jump"), ("Y", "favourite")])
     return c.img
 
 
@@ -342,7 +344,7 @@ def scanning(c, frac=0.31, count=1248, total=4020):
 
 
 def songs_jump(c):
-    return songs(c, selected=46, jump="M")
+    return songs(c, selected=49, jump="N")
 
 
 def songs_scanning(c):

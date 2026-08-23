@@ -4,7 +4,7 @@ title: List row
 description: The selectable row, and how selection is signalled.
 tags: [component, list, selection]
 examples: [list-row.example.html]
-generated: { by: claude-code/claude-opus-5, at: 2026-08-23T17:18:25Z }
+generated: { by: claude-code/claude-opus-5, at: 2026-08-23T19:05:00Z }
 sources:
   - id: theme
     resource: design/mockup/pmui/theme.py in this repository, read 2026-08-23
@@ -50,6 +50,10 @@ only when selected.
 The compact variant reserves `{spacing.gutter-track-number}` to the left for a
 track number, and the selection background extends across that gutter so the
 number sits inside the row rather than beside it.
+
+A favourited row carries a [favourite badge](favourite.md) before its meta
+column. Only set hearts are drawn; unset ones are omitted rather than shown
+hollow, so the column stays empty for the many rows nobody has marked.
 
 Why selection is a composite of three signals rather than one is in
 [selection](../guidelines/selection.md).

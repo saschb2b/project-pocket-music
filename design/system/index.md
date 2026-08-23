@@ -20,6 +20,8 @@ is a separate OKF bundle at `docs/`.
 * [Scaling and layout](foundations/scaling.md) - The two-scale rule and the three layout families.
 
 # Components
+* [Favourite badge](components/favourite.md) - A single heart toggle, drawn as a path because the shipping font cannot be trusted for the glyph.
+* [Volume HUD](components/volume-hud.md) - A transient overlay raised by the volume keys, over whatever is already on screen.
 * [Pivot header](components/pivot-header.md) - The oversized section word that slides.
 * [Status bar](components/status-bar.md) - Clock, battery and the audio-live tick.
 * [List row](components/list-row.md) - The selectable row, and how selection is signalled.
@@ -29,6 +31,9 @@ is a separate OKF bundle at `docs/`.
 * [Alphabet rail](components/alpha-rail.md) - The A-Z index down the right edge that makes a five-thousand-row list crossable.
 * [Setting row](components/setting-row.md) - A label with its current value, compact enough that a settings screen is one page.
 * [Button legend](components/button-legend.md) - Face-button chips pinned to the bottom edge.
+
+# Behaviors
+* [Input map](behaviors/input-map.md) - The logical action each control performs, and why the legend must print device labels rather than logical names.
 
 # Patterns
 * [Split pane](patterns/split-pane.md) - List beside a context panel.

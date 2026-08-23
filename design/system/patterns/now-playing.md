@@ -4,7 +4,7 @@ title: Now Playing
 description: Full-bleed backdrop, hero title, scrubber.
 tags: [pattern, playback, hero]
 examples: [now-playing.example.html]
-generated: { by: claude-code/claude-opus-5, at: 2026-08-23T17:18:25Z }
+generated: { by: claude-code/claude-opus-5, at: 2026-08-23T19:05:00Z }
 sources:
   - id: theme
     resource: design/mockup/pmui/theme.py in this repository, read 2026-08-23
@@ -43,7 +43,9 @@ Opening Now Playing settles the incoming screen in from 4% oversize over
 zoom; a larger figure reads as a camera move and fights the d-pad.
 
 # Secondary state
-Queue position sits opposite the section label, and shuffle or repeat appear as
+The [favourite badge](../components/favourite.md) sits immediately left of the
+queue position — the one place the unset outline is drawn, because this is where
+the user is deciding. Queue position sits opposite the section label, and shuffle or repeat appear as
 tracked microcaps in `{colors.accent}` beneath the album line. Both are absent
 when inactive rather than shown greyed, because a d-pad UI has no hover to
 explain a disabled control.

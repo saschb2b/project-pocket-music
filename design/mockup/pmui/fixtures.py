@@ -19,6 +19,7 @@ class Album:
     artist: str
     year: int
     tracks: list[Track] = field(default_factory=list)
+    has_art: bool = True
 
     @property
     def seed(self):
@@ -29,9 +30,10 @@ class Album:
         return sum(t.secs for t in self.tracks)
 
 
-def _album(artist, title, year, spec):
+def _album(artist, title, year, spec, art=True):
     return Album(title, artist, year,
-                 [Track(i + 1, t, s) for i, (t, s) in enumerate(spec)])
+                 [Track(i + 1, t, s) for i, (t, s) in enumerate(spec)],
+                 has_art=art)
 
 
 ALBUMS = [
@@ -89,8 +91,8 @@ ALBUMS = [
     # edge cases the layout has to survive
     _album("The Avalanches", "Since I Left You (Deluxe Remastered Anniversary Edition)",
            2000, [("Since I Left You", 279), ("Stay Another Season", 104),
-                  ("Radio", 132), ("Two Hearts in 3/4 Time", 209)]),
-    _album("Unknown Artist", "Unknown Album", 0, [("Track 01", 187)]),
+                  ("Radio", 132), ("Two Hearts in 3/4 Time", 209)], art=False),
+    _album("Unknown Artist", "Unknown Album", 0, [("Track 01", 187)], art=False),
     _album("坂本龍一", "async", 2017, [
         ("andata", 424), ("disintegration", 265), ("solari", 275),
         ("ZURE", 253), ("walker", 200), ("stakra", 258),
@@ -203,3 +205,12 @@ SETTINGS = [
     ("About", None, None),
     ("Version", "0.1.0-dev", "Build identifier, and the licences of everything bundled."),
 ]
+
+
+# Favourites are a single toggle, not a rating. Stored as track identities.
+FAVOURITES = {"Nightcall", "Roads", "Teardrop", "Kiara", "Eple",
+              "Turquoise Hexagon Sun", "In the Waiting Line"}
+
+
+def is_favourite(track):
+    return track.title in FAVOURITES

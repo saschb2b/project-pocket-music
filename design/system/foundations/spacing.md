@@ -42,6 +42,8 @@ tokens:
     key-min-width: "58px"
     rail-width: "18px"
     jump-overlay: "150px"
+    fav-badge: "13px"
+    volume-hud: "58px"
 ---
 
 All values are authored at 640x480 and scale **linearly** with the panel, unlike

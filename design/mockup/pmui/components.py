@@ -4,10 +4,10 @@ Layout rule: author against 640x480, express every number through dev.px() so a
 1024x768 Brick or a 720x720 Cube gets the same design at a different size, and
 switch layout *family* only where aspect ratio genuinely demands it.
 """
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from . import fixtures as fx
-from .art import cover
+from .art import art_for
 from .draw import (blurred_backdrop, ellipsize, font, hairline, measure, paste,
                    rect, rgba, shadow, text)
 from .theme import PALETTE
@@ -122,12 +122,14 @@ def section_label(c, s, xy):
 
 
 # -------------------------------------------------------------- components ---
-def art_card(c, seed, xy, size, radius=None, with_shadow=True):
+def art_card(c, seed, xy, size, radius=None, with_shadow=True,
+             missing=False, label=""):
     radius = radius if radius is not None else c.px(3)
     x, y = int(xy[0]), int(xy[1])
     if with_shadow:
         shadow(c.img, (x, y, x + size, y + size), radius, c.px(14), 150)
-    im = cover(seed, 512).resize((size, size), Image.Resampling.LANCZOS)
+    im = art_for(seed, not missing, label, 512).resize(
+        (size, size), Image.Resampling.LANCZOS)
     mask = Image.new("L", (size, size), 0)
     from PIL import ImageDraw
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=255)
@@ -181,3 +183,43 @@ def progress(c, y, frac, elapsed, total):
     fl = c.f("label")
     text(img, (x0, y + c.px(12)), elapsed, fl, c.p["text_2"])
     text(img, (x1, y + c.px(12)), total, fl, c.p["text_3"], anchor="ra")
+
+
+def fav_badge(c, x, y, on, size=None):
+    """The favourite marker. Filled accent when set, hollow ghost when not."""
+    from .draw import heart
+    s = size or c.t(13)
+    heart(c.img, x + s / 2, y + s / 2, s,
+          c.p["accent"] if on else c.p["text_4"], filled=on,
+          weight=max(1, c.px(1)))
+    return s
+
+
+def volume_hud(c, level=0.62, muted=False):
+    """Transient overlay raised by the volume keys, over whatever is on screen.
+
+    It is an overlay rather than a screen because volume is adjusted *while*
+    something is playing; taking over the display to change it would hide the
+    thing being adjusted.
+    """
+    dev, img = c.dev, c.img
+    h = c.t(58)
+    x0, x1 = c.M, dev.w - c.M
+    y = dev.h - c.px(52) - h - c.px(40)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rounded_rectangle((x0, y, x1, y + h),
+                                            radius=c.px(4),
+                                            fill=(9, 9, 11, 247))
+    img.alpha_composite(layer)
+
+    pad = c.px(14)
+    section_label(c, "MUTED" if muted else "VOLUME", (x0 + pad, y + c.t(10)))
+    text(img, (x1 - pad, y + c.t(9)), f"{int(level * 100)}%", c.f("label"),
+         c.p["text_2"], anchor="ra")
+    by = y + h - c.t(20)
+    bw = x1 - x0 - 2 * pad
+    rect(img, (x0 + pad, by, x0 + pad + bw, by + c.px(4)),
+         (255, 255, 255, 40), radius=c.px(2))
+    if not muted:
+        rect(img, (x0 + pad, by, x0 + pad + bw * level, by + c.px(4)),
+             c.p["accent"], radius=c.px(2))

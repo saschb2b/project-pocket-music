@@ -16,8 +16,10 @@ a PortMaster port on ROCKNIX.
 
 - [x] Platform survey, architecture, verification strategy — [`docs/`](docs/index.md)
 - [x] Design system: tokens, components, patterns, guidelines — [`design/system/`](design/system/index.md)
-- [x] Thirteen screens, four motion studies, four panel geometries
+- [x] Fourteen screens, four motion studies, four panel geometries
 - [x] Search, settings, songs list, empty and scanning states
+- [x] Favourites, volume HUD, input map, missing-art placeholder
+- [ ] Shuffle/repeat semantics, playlist editing, sorting, error states
 - [ ] Cross-compile toolchain
 - [ ] Software renderer, audio pipeline, library scanner
 - [ ] PortMaster port — [submission path documented](docs/publishing/portmaster-submission.md)
@@ -85,6 +87,12 @@ and the songs list is indexed by an
 [alphabet rail](design/system/components/alpha-rail.md) rather than a
 scrollbar, because in an alphabetical list the useful position is a letter, not
 a percentage.
+
+Favourites, the volume overlay, and the placeholder shown when an album has no
+cover — deliberately flat and typographic, so missing art stays visibly missing
+rather than being papered over with a generated image:
+
+![Favourites, volume and art placeholder](design/out/sheet-favourites.png)
 
 ## Motion
 

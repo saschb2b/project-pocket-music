@@ -15,6 +15,9 @@
   --colors-accent: #F0900A;
   --colors-accent-dim: rgba(240, 144, 10, 0.35);
   --colors-battery-low: #E51400;
+  --colors-scrim-hud: rgba(9, 9, 11, 0.97);
+  --colors-scrim-overlay: rgba(8, 8, 10, 0.84);
+  --colors-art-placeholder: #141418;
   /* accents — color */
   --accents-orange: #F0900A;
   --accents-magenta: #D80073;
@@ -72,6 +75,8 @@
   --size-key-min-width: 58px;
   --size-rail-width: 18px;
   --size-jump-overlay: 150px;
+  --size-fav-badge: 13px;
+  --size-volume-hud: 58px;
   /* font — typography */
   --font-family: Selawik, 'Segoe UI', system-ui, sans-serif;
   --font-weight-light: 300;

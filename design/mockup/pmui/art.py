@@ -91,3 +91,34 @@ def cover(seed: str, size: int = 512) -> Image.Image:
     dark = Image.new("RGB", (S, S), (0, 0, 0))
     img = Image.composite(img, dark, vig)
     return img.convert("RGBA")
+
+
+def placeholder(label: str, size: int = 512) -> Image.Image:
+    """The tile shown when an album has no art.
+
+    Deliberately not generated art. A synthesised cover would be indistinguishable
+    from a real one, so a user could not tell which albums are missing artwork and
+    would have no reason to go and fix them. This reads as absent: flat surface,
+    one monogram, a hairline.
+    """
+    S = size
+    img = Image.new("RGBA", (S, S), (20, 20, 24, 255))
+    d = ImageDraw.Draw(img)
+    ch = next((c for c in label.upper() if c.isalnum()), "?")
+    try:
+        from PIL import ImageFont
+        import os
+        f = ImageFont.truetype(
+            os.path.join(os.environ.get("PM_FONT_DIR", r"C:\Windows\Fonts"),
+                         "segoeuil.ttf"), int(S * 0.46))
+        d.text((S / 2, S / 2), ch, font=f, fill=(255, 255, 255, 40), anchor="mm")
+    except Exception:
+        pass
+    d.line([(0, 0), (S, 0)], fill=(255, 255, 255, 30), width=max(1, S // 256))
+    return img
+
+
+def art_for(seed: str, has_art: bool = True, label: str = "",
+            size: int = 512) -> Image.Image:
+    """Cover art, or the honest absence of it."""
+    return cover(seed, size) if has_art else placeholder(label or seed, size)

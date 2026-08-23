@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Favourite badge</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<body class="pm-demo">
+<h1 class="pm-demo__title">Favourite badge</h1>
+<div class="pm-screen">
+  <ul class="pm-list">
+    <li class="pm-row pm-row--compact"><span class="pm-row__label">Kong</span><span class="pm-row__meta">4:28</span></li>
+    <li class="pm-row pm-row--compact"><span class="pm-row__label">Kiara</span>
+      <span class="pm-fav pm-fav--set">&#9829;</span><span class="pm-row__meta">4:56</span></li>
+    <li class="pm-row pm-row--compact"><span class="pm-row__label">Eyesdown</span><span class="pm-row__meta">4:51</span></li>
+  </ul>
+</div>
+<p class="pm-demo__note">Unset hearts are omitted in lists and shown only where the
+user is deciding.</p>
+<div class="pm-screen">
+  <div class="pm-favrow"><span class="pm-fav pm-fav--set">&#9829;</span> set
+    <span class="pm-fav pm-fav--unset">&#9825;</span> unset</div>
+</div>
+<p class="pm-demo__note">In the shipping renderer both states are one parametric
+path, filled or stroked; the example uses characters only because a browser has
+fonts a handheld does not.</p>
+</body>

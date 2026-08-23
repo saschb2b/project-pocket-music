@@ -1,5 +1,7 @@
 # Components
 
+* [Favourite badge](favourite.md) - A single heart toggle, drawn as a path because the shipping font cannot be trusted for the glyph.
+* [Volume HUD](volume-hud.md) - A transient overlay raised by the volume keys, over whatever is already on screen.
 * [Pivot header](pivot-header.md) - The oversized section word that slides.
 * [Status bar](status-bar.md) - Clock, battery and the audio-live tick.
 * [List row](list-row.md) - The selectable row, and how selection is signalled.

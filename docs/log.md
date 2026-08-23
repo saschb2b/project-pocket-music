@@ -1,4 +1,7 @@
 ## 2026-08-23
+* **Creation**: Added `architecture/album-art` (sources, cache, non-square art, and the no-art path) and `architecture/input` (SDL logical buttons versus printed labels, where the mapping comes from per packaging target, and why volume cannot be assumed).
+
+## 2026-08-23
 * **Update**: Added a `publishing/` section covering PortMaster submission, sideloading, MinUI distribution and a release checklist. The bundle previously documented how to build a package and never how anyone else installs it.
 * **Update**: Corrected `packaging/portmaster-port`. The catalogue metadata read on 2026-08-23 shows `genres` is a closed vocabulary with no `utility` value, and that `gameinfo.xml` and `cover` are optional rather than required. Added the `inst`, `rtr`, `porter`, `reqs`, `items_opt` and `image` fields, which the packaging guide does not document.
 * **Creation**: Added `references/gmu-port` and `references/portmaster-new-repo`. GMU is the working precedent that PortMaster accepts a non-game music player.

@@ -4,6 +4,7 @@ Deliberately thin: everything here maps to something the C renderer can do with
 a software blitter (alpha blit, rounded rect, blurred surface cache, stb_truetype
 glyph atlas). No effect is used in a mockup that could not ship.
 """
+import math
 import os
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -136,4 +137,29 @@ def shadow(img, box, radius, spread, alpha=120):
     ImageDraw.Draw(layer).rounded_rectangle(
         (x0, y0 + spread // 2, x1, y1 + spread // 2), radius=radius, fill=(0, 0, 0, alpha))
     layer = layer.filter(ImageFilter.GaussianBlur(spread))
+    img.alpha_composite(layer)
+
+
+def heart(img, cx, cy, size, color, filled=True, weight=2):
+    """A heart drawn from primitives rather than a font glyph.
+
+    Segoe UI has U+2665, but the shipping face is Selawik and its coverage of
+    that codepoint is unverified -- and every other symbol tried (note, play,
+    pause, star) already renders as .notdef tofu. A path costs nothing and
+    removes the dependency. Filled and outline share one parametric outline so
+    the two states cannot drift apart.
+    """
+    pts = []
+    for i in range(48):
+        t = math.tau * i / 48.0
+        x = 16 * math.sin(t) ** 3
+        y = (13 * math.cos(t) - 5 * math.cos(2 * t)
+             - 2 * math.cos(3 * t) - math.cos(4 * t))
+        pts.append((cx + x * size / 34.0, cy - y * size / 34.0))
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    if filled:
+        d.polygon(pts, fill=rgba(color))
+    else:
+        d.line(pts + [pts[0]], fill=rgba(color), width=weight, joint="curve")
     img.alpha_composite(layer)

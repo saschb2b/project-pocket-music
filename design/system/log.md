@@ -1,4 +1,10 @@
 ## 2026-08-23
+* **Creation**: Added `behaviors/input-map`, the bundle's first Behavior concept, plus `components/favourite` and `components/volume-hud`.
+* **Update**: `components/art-card` now specifies the missing-art placeholder. A real library has albums with no cover, and every screen that draws art has to survive them.
+* **Update**: `components/button-legend` corrected. It implied fixed A/B/X/Y labels; SDL reports the bottom face button as A on every device but vendors print different letters on it, so chips must render device labels resolved at runtime.
+* **Update**: `components/list-row` and `patterns/now-playing` carry the favourite badge. Six new foundation tokens for badge, HUD and placeholder colours.
+
+## 2026-08-23
 * **Creation**: Added the utility screens the design was missing: `components/keyboard` with predictive dimming, `components/alpha-rail` with its jump overlay, `components/setting-row`, and the `patterns/search`, `patterns/songs-list` and `patterns/settings-screen` compositions.
 * **Creation**: Added `guidelines/empty-and-progress`. The empty state's literal music path duplicates the PortMaster `inst` string in the docs bundle; the two must change together.
 * **Update**: Six new foundation tokens for key, rail, overlay and setting-row metrics, plus `type.nano` for the rail. `styles/tokens.css` is now generated from the foundation frontmatter by `tools/odsf-tokens.py` rather than maintained alongside it.

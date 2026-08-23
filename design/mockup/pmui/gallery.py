@@ -11,7 +11,7 @@ from functools import lru_cache
 from PIL import Image
 
 from . import fixtures as fx
-from .art import cover
+from .art import art_for, cover
 from .components import legend, pivot_row, section_label, status_bar
 from .draw import ellipsize, measure, paste, rect, rgba, text
 from .draw import blurred_backdrop
@@ -35,7 +35,7 @@ def _reflection(sprite: Image.Image, depth=0.42, top_alpha=90):
 _SPRITE_CACHE = {}
 
 
-def _slot_sprite(seed, size, offset):
+def _slot_sprite(seed, size, offset, has_art=True, label=""):
     """A cover rendered for its distance from centre.
 
     Side covers are horizontally squashed to fake a Y-axis rotation and dimmed
@@ -45,7 +45,7 @@ def _slot_sprite(seed, size, offset):
     would do rather than resampling per frame.
     """
     q = round(offset * 8) / 8
-    key = (seed, size, q)
+    key = (seed, size, q, has_art)
     if key in _SPRITE_CACHE:
         return _SPRITE_CACHE[key]
 
@@ -58,7 +58,8 @@ def _slot_sprite(seed, size, offset):
         dim = min(152, 62 + 32 * (k - 1))
 
     side = max(8, int(size * scale))
-    im = cover(seed, 512).resize((side, side), Image.Resampling.LANCZOS)
+    im = art_for(seed, has_art, label, 512).resize(
+        (side, side), Image.Resampling.LANCZOS)
     if squash < 0.999:
         im = im.resize((max(4, int(side * squash)), side), Image.Resampling.LANCZOS)
     if dim > 1:
@@ -80,7 +81,8 @@ def _cover_flow(c, cx, cy, size, albums, index, span=3):
     # far slots first so the centre cover lands on top
     for i in sorted(range(lo, hi), key=lambda i: -abs(i - index)):
         off = i - index
-        sp = _slot_sprite(albums[i].seed, size, off)
+        sp = _slot_sprite(albums[i].seed, size, off,
+                          albums[i].has_art, albums[i].title)
         w, h = sp.size
         push = step * 0.62 * max(-1.0, min(1.0, off))
         x = cx + off * step + push - w / 2
@@ -97,9 +99,12 @@ def albums_flow(c, index=4):
     i1 = min(len(albums) - 1, i0 + 1)
     t = idx - i0
 
-    bd = _backdrop(albums[i0].seed, dev.w, dev.h)
+    bd = _backdrop(albums[i0].seed, dev.w, dev.h,
+                   albums[i0].has_art, albums[i0].title)
     if t > 0.001 and i1 != i0:
-        bd = Image.blend(bd, _backdrop(albums[i1].seed, dev.w, dev.h), t)
+        bd = Image.blend(bd, _backdrop(albums[i1].seed, dev.w, dev.h,
+                                       albums[i1].has_art,
+                                       albums[i1].title), t)
     paste(c.img, bd, (0, 0))
     status_bar(c)
     top = pivot_row(c, active=1)
@@ -116,13 +121,14 @@ def albums_flow(c, index=4):
         _flow_caption(c, albums[i1], ty, max(0.0, 2.0 * t - 1.0))
 
     _dots(c, dev.w / 2, dev.h - c.px(46), len(albums), int(round(idx)))
-    legend(c, [("A", "open"), ("B", "back"), ("Y", "shuffle album")])
+    legend(c, [("A", "open"), ("B", "back"), ("Y", "favourite")])
     return c.img
 
 
 @lru_cache(maxsize=64)
-def _backdrop(seed, w, h):
-    return blurred_backdrop(cover(seed, 512), (w, h), darken=185)
+def _backdrop(seed, w, h, has_art=True, label=""):
+    return blurred_backdrop(art_for(seed, has_art, label, 512), (w, h),
+                            darken=185)
 
 
 def _fade(color, k):
@@ -169,7 +175,7 @@ def lock(c, clock="2:14", album=None, index=6, frac=0.42, battery=0.41):
     dev = c.dev
     album = album or fx.by_title("OutRun")
     track = album.tracks[index]
-    paste(c.img, blurred_backdrop(cover(album.seed, 512), (dev.w, dev.h),
+    paste(c.img, blurred_backdrop(_alb_art(album), (dev.w, dev.h),
                                   blur=42, darken=215), (0, 0))
 
     fclock = c.f("pivot", 1.55)
@@ -182,7 +188,8 @@ def lock(c, clock="2:14", album=None, index=6, frac=0.42, battery=0.41):
     art = c.px(76)
     ay = dev.h - c.px(150)
     from .components import art_card
-    art_card(c, album.seed, (c.M, ay), art, with_shadow=False)
+    art_card(c, album.seed, (c.M, ay), art, with_shadow=False,
+             missing=not album.has_art, label=album.title)
     tx = c.M + art + c.px(18)
     tw = dev.w - tx - c.M
     text(c.img, (tx, ay + c.px(4)), ellipsize(track.title, c.f("item", 1.25), tw),
@@ -206,14 +213,15 @@ def queue(c, album=None, index=1):
     dev = c.dev
     album = album or fx.by_title("OutRun")
     track = album.tracks[index]
-    paste(c.img, blurred_backdrop(cover(album.seed, 512), (dev.w, dev.h),
+    paste(c.img, blurred_backdrop(_alb_art(album), (dev.w, dev.h),
                                   darken=185), (0, 0))
     status_bar(c)
     top = pivot_row(c, active=1)
 
     art = c.px(92)
     from .components import art_card, list_rows
-    art_card(c, album.seed, (c.M, top), art)
+    art_card(c, album.seed, (c.M, top), art,
+             missing=not album.has_art, label=album.title)
     tx = c.M + art + c.px(18)
     tw = dev.w - tx - c.M
     section_label(c, "NOW PLAYING", (tx, top + c.px(2)))
@@ -239,3 +247,7 @@ GALLERY = {
     "lock": lock,
     "queue": queue,
 }
+
+
+def _alb_art(album, size=512):
+    return art_for(album.seed, album.has_art, album.title, size)

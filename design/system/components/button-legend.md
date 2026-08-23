@@ -4,7 +4,7 @@ title: Button legend
 description: Face-button chips pinned to the bottom edge.
 tags: [component, input, affordance]
 examples: [button-legend.example.html]
-generated: { by: claude-code/claude-opus-5, at: 2026-08-23T17:18:25Z }
+generated: { by: claude-code/claude-opus-5, at: 2026-08-23T19:05:00Z }
 sources:
   - id: theme
     resource: design/mockup/pmui/theme.py in this repository, read 2026-08-23
@@ -33,6 +33,16 @@ label longer than one character, which is how `MENU` first rendered as
 The chip is a light fill with `{colors.bg}` text — inverted against everything
 else in the system — because at `{type.micro}` a dark chip with light text does
 not separate from the background.
+
+# The chips print device labels, not logical names
+SDL always reports the bottom face button as `A`, but Nintendo-layout handhelds
+print `B` on it. A legend that hardcodes the logical name is therefore wrong on
+half the target hardware — and a legend that names the wrong button is worse
+than none, because it is confidently misleading.
+
+The chip glyph is resolved at runtime from a per-device label table; only the
+verb comes from the screen. The full logical map is
+[input map](../behaviors/input-map.md).
 
 # Why it earns its row
 These handhelds have unlabelled or inconsistently labelled face buttons; A and B
