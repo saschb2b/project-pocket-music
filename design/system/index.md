@@ -25,6 +25,9 @@ is a separate OKF bundle at `docs/`.
 * [List row](components/list-row.md) - The selectable row, and how selection is signalled.
 * [Art card](components/art-card.md) - Album art with its edge treatment.
 * [Progress scrubber](components/progress-scrubber.md) - Elapsed, remaining and the accent fill.
+* [Keyboard](components/keyboard.md) - The d-pad text-entry grid, with keys that cannot extend the query dimmed out.
+* [Alphabet rail](components/alpha-rail.md) - The A-Z index down the right edge that makes a five-thousand-row list crossable.
+* [Setting row](components/setting-row.md) - A label with its current value, compact enough that a settings screen is one page.
 * [Button legend](components/button-legend.md) - Face-button chips pinned to the bottom edge.
 
 # Patterns
@@ -32,7 +35,12 @@ is a separate OKF bundle at `docs/`.
 * [Cover Flow](patterns/cover-flow.md) - The album carousel.
 * [Now Playing](patterns/now-playing.md) - Full-bleed backdrop, hero title, scrubber.
 
+* [Search](patterns/search.md) - A modal find-anything screen: keyboard on one side, live results on the other.
+* [Songs list](patterns/songs-list.md) - Every track in one flat alphabetical list, crossable by letter.
+* [Settings](patterns/settings-screen.md) - A dense settings list whose context panel explains the selected row instead of previewing art.
+
 # Guidelines
 * [Selection](guidelines/selection.md) - Making the focused item unmistakable on a d-pad.
+* [Empty and progress states](guidelines/empty-and-progress.md) - What a screen must do when there is nothing to show yet.
 * [Text in motion](guidelines/text-in-motion.md) - Why centred text dips instead of crossfading.
 * [Fill-rate budget](guidelines/fill-rate-budget.md) - What may be drawn per frame, and what must be cached.

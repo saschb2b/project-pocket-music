@@ -273,7 +273,8 @@ def quickplay(c):
     return c.img
 
 
-from .gallery import GALLERY  # noqa: E402
+from .gallery import GALLERY    # noqa: E402
+from .utility import UTILITY    # noqa: E402
 
 SCREENS = {
     "quickplay": quickplay,
@@ -282,4 +283,5 @@ SCREENS = {
     "nowplaying": now_playing,
     "playlists": playlists,
     **GALLERY,
+    **UTILITY,
 }

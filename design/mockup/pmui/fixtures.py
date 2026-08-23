@@ -123,3 +123,83 @@ def mmss(secs):
 def duration_long(secs):
     h, m = secs // 3600, (secs % 3600) // 60
     return f"{h} hr {m} min" if h else f"{m} min"
+
+
+# ------------------------------------------------------------- flat views ---
+def all_tracks():
+    """Every track with its album, sorted by title -- the Songs list."""
+    rows = [(t, a) for a in ALBUMS for t in a.tracks]
+    return sorted(rows, key=lambda r: r[0].title.lower())
+
+
+def bucket(title):
+    """The jump-to-letter bucket a title falls in. Digits and symbols share #."""
+    ch = title[:1].upper()
+    return ch if "A" <= ch <= "Z" else "#"
+
+
+ALPHABET = ["#"] + [chr(c) for c in range(ord("A"), ord("Z") + 1)]
+
+
+def search_corpus():
+    """Everything search matches against, as (kind, text, subtitle)."""
+    out = []
+    for name, albs in artists():
+        out.append(("artist", name, f"{len(albs)} album{'s' if len(albs) > 1 else ''}"))
+    for a in ALBUMS:
+        out.append(("album", a.title, a.artist))
+        for t in a.tracks:
+            out.append(("song", t.title, a.artist))
+    return out
+
+
+def search(query):
+    """Substring match, case-insensitive, grouped by kind."""
+    q = query.strip().lower()
+    if not q:
+        return {}
+    hits = {}
+    for kind, text, sub in search_corpus():
+        if q in text.lower():
+            hits.setdefault(kind, []).append((text, sub))
+    return hits
+
+
+def next_letters(query):
+    """Letters that could extend `query` and still match something.
+
+    This is what lets the keyboard dim impossible keys: the library is known, so
+    most of the alphabet is a dead end after two characters.
+    """
+    q = query.strip().lower()
+    nxt = set()
+    for _, text, _ in search_corpus():
+        low = text.lower()
+        start = 0
+        while True:
+            i = low.find(q, start)
+            if i == -1:
+                break
+            if i + len(q) < len(low):
+                nxt.add(low[i + len(q)].upper())
+            start = i + 1
+    return nxt
+
+
+SETTINGS = [
+    ("Playback", None, None),
+    ("Shuffle", "Off", "Play the queue in order, or shuffled. Shuffle survives a restart."),
+    ("Repeat", "All", "Off, one track, or the whole queue."),
+    ("Gapless", "On", "Pre-roll the next track so albums mixed without gaps play unbroken. Costs a little memory."),
+    ("Crossfade", "Off", "Overlap the end of one track with the start of the next."),
+    ("Resume on launch", "On", "Reopen where you stopped, including position within the track."),
+    ("Library", None, None),
+    ("Music folder", "/roms/music", "Where the scanner looks. Anything readable on the card works."),
+    ("Rescan library", "1,248 tracks", "Walk the music folder again and rebuild the index."),
+    ("Display", None, None),
+    ("Accent colour", "Orange", "Tints selection, progress and section labels. Six choices; nothing else changes."),
+    ("Show button hints", "On", "The legend along the bottom edge."),
+    ("Sleep timer", "Off", "Stop playback after a set time. The screen sleeps sooner and independently."),
+    ("About", None, None),
+    ("Version", "0.1.0-dev", "Build identifier, and the licences of everything bundled."),
+]

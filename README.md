@@ -16,8 +16,8 @@ a PortMaster port on ROCKNIX.
 
 - [x] Platform survey, architecture, verification strategy — [`docs/`](docs/index.md)
 - [x] Design system: tokens, components, patterns, guidelines — [`design/system/`](design/system/index.md)
-- [x] Eight screens, four motion studies, four panel geometries
-- [ ] Search, settings, songs list, empty/scanning states
+- [x] Thirteen screens, four motion studies, four panel geometries
+- [x] Search, settings, songs list, empty and scanning states
 - [ ] Cross-compile toolchain
 - [ ] Software renderer, audio pipeline, library scanner
 - [ ] PortMaster port — [submission path documented](docs/publishing/portmaster-submission.md)
@@ -72,6 +72,19 @@ screen comes from the same tokens the C implementation will consume, so these
 are a spec rather than a drawing.
 
 ![Eight screens at 640x480](design/out/sheet.png)
+
+The screens that decide whether it survives a real library — search with a
+d-pad keyboard, a flat songs list crossable by letter, settings, and the states
+most players leave as a dead end:
+
+![Utility screens at 640x480](design/out/sheet-utility.png)
+
+Two ideas carry those. The keyboard dims every key that cannot extend the
+query — the library is a known set, so after `BL` only A and I lead anywhere —
+and the songs list is indexed by an
+[alphabet rail](design/system/components/alpha-rail.md) rather than a
+scrollbar, because in an alphabetical list the useful position is a letter, not
+a percentage.
 
 ## Motion
 

@@ -23,6 +23,7 @@ tokens:
     row-standard: "46px"
     row-compact: "34px"
     gutter-track-number: "34px"
+    row-setting: "30px"
   radius:
     hairline: "2px"
     card: "3px"
@@ -37,6 +38,10 @@ tokens:
     art-flow: "190px"
     bar-selection: "3px"
     bar-progress: "3px"
+    key-height: "36px"
+    key-min-width: "58px"
+    rail-width: "18px"
+    jump-overlay: "150px"
 ---
 
 All values are authored at 640x480 and scale **linearly** with the panel, unlike

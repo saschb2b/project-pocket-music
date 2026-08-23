@@ -30,6 +30,7 @@ tokens:
     item-sub: "14px"
     label: "13px"
     micro: "12px"
+    nano: "9px"
   tracking:
     micro: "2px"
 ---
