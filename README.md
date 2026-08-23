@@ -39,11 +39,14 @@ code they describe. Any agent can read them without an SDK. They validate clean
 under the producer gate:
 
 ```bash
-node okf-validate.mjs docs --strict --drift
+./tools/validate-bundles.sh
 ```
 
 Engineering knowledge is plain OKF; design knowledge an agent builds UI from is
 ODSF. That split is why they are two bundles rather than one.
+
+If you are an agent working in this repo, start with [AGENTS.md](AGENTS.md) —
+it carries the contract for keeping the bundles in sync.
 
 ## Getting it onto a device
 
