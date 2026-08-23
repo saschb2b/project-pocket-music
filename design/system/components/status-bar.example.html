@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Status bar</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<body class="pm-demo">
+<h1 class="pm-demo__title">Status bar</h1>
+<div class="pm-screen">
+  <header class="pm-status">
+    <span class="pm-status__tick" aria-label="audio playing">
+      <i style="height:5px"></i><i style="height:9px"></i><i style="height:6px"></i><i style="height:11px"></i>
+    </span>
+    <span class="pm-status__right">
+      <span class="pm-status__clock">9:41</span>
+      <span class="pm-battery"><span class="pm-battery__fill" style="width:72%"></span></span>
+    </span>
+  </header>
+</div>
+<p class="pm-demo__note">Below 20% the fill takes the low-battery colour.</p>
+<div class="pm-screen">
+  <header class="pm-status">
+    <span class="pm-status__right">
+      <span class="pm-status__clock">2:14</span>
+      <span class="pm-battery"><span class="pm-battery__fill pm-battery__fill--low" style="width:12%"></span></span>
+    </span>
+  </header>
+</div>
+</body>

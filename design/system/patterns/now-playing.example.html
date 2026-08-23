@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Now Playing</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<body class="pm-demo">
+<h1 class="pm-demo__title">Now Playing</h1>
+<div class="pm-screen pm-np">
+  <div class="pm-np__backdrop" style="--art:linear-gradient(135deg,#5b2f7a,#2f7a6e)"></div>
+  <div class="pm-np__body">
+    <div class="pm-art pm-art--hero" style="--art: linear-gradient(135deg, #7a4a8a, #4a8a7a)"></div>
+    <div class="pm-np__text">
+      <div class="pm-microcap">now playing</div>
+      <h2 class="pm-np__title">Nightcall</h2>
+      <div class="pm-np__artist">Kavinsky</div>
+      <div class="pm-np__album">OutRun &middot; 2013</div>
+      <div class="pm-microcap pm-np__mode">shuffle</div>
+    </div>
+  </div>
+  <div class="pm-progress pm-np__progress">
+    <div class="pm-progress__track"><span class="pm-progress__fill" style="width:42%"></span>
+      <span class="pm-progress__knob" style="left:42%"></span></div>
+    <div class="pm-progress__times"><span class="pm-progress__elapsed">1:48</span><span class="pm-progress__total">4:18</span></div>
+  </div>
+</div>
+</body>

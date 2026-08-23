@@ -1,0 +1,5 @@
+# Guidelines
+
+* [Selection](selection.md) - Making the focused item unmistakable on a d-pad.
+* [Text in motion](text-in-motion.md) - Why centred text dips instead of crossfading.
+* [Fill-rate budget](fill-rate-budget.md) - What may be drawn per frame, and what must be cached.

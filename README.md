@@ -12,21 +12,42 @@ like a Zune HD instead of a filesystem browser.
 ## Status
 
 Design exploration — no device code yet, deliberately. First shipping target is
-a PortMaster port on ROCKNIX. See [docs/05-roadmap.md](docs/05-roadmap.md).
+a PortMaster port on ROCKNIX.
 
-- [x] Platform and firmware survey — [docs/01-platforms.md](docs/01-platforms.md)
-- [x] Architecture decision — [docs/02-architecture.md](docs/02-architecture.md)
-- [x] Design language — [docs/03-design-language.md](docs/03-design-language.md)
-- [x] Verification strategy — [docs/04-verification.md](docs/04-verification.md)
+- [x] Platform survey, architecture, verification strategy — [`docs/`](docs/index.md)
+- [x] Design system: tokens, components, patterns, guidelines — [`design/system/`](design/system/index.md)
 - [x] Eight screens, four motion studies, four panel geometries
 - [ ] Search, settings, songs list, empty/scanning states
 - [ ] Cross-compile toolchain
 - [ ] Software renderer, audio pipeline, library scanner
 - [ ] PortMaster port
 
+## How this repo is organised
+
+The documentation is not prose for people to read top to bottom. It is two
+bundles written for an agent to navigate, in formats designed for exactly that.
+
+| Path | What it is |
+|---|---|
+| [`docs/`](docs/index.md) | An [OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog) v0.2 bundle. Thirty concepts: platforms, device budgets, architecture layers, packaging targets, verification procedures, and the decisions taken. |
+| [`design/system/`](design/system/index.md) | An [ODSF](https://github.com/saschb2b/Open-Design-System-Format) v0.2 bundle. Seventeen concepts carrying the token model, plus self-rendering HTML examples and the `styles/tokens.css` projection. |
+| [`design/mockup/`](design/mockup/README.md) | The Python renderer that produces the screens and motion studies. |
+| [`design/out/`](design/out) | Rendered PNGs and animated transition studies. |
+
+Both bundles are markdown with YAML frontmatter, in version control next to the
+code they describe. Any agent can read them without an SDK. They validate clean
+under the producer gate:
+
+```bash
+node okf-validate.mjs docs --strict --drift
+```
+
+Engineering knowledge is plain OKF; design knowledge an agent builds UI from is
+ODSF. That split is why they are two bundles rather than one.
+
 ## Screens
 
-Rendered at true device resolutions by [design/mockup](design/mockup). Every
+Rendered at true device resolutions by [`design/mockup`](design/mockup). Every
 screen comes from the same tokens the C implementation will consume, so these
 are a spec rather than a drawing.
 
@@ -35,9 +56,10 @@ are a spec rather than a drawing.
 ## Motion
 
 Transitions are rendered as frame sequences at the 30 fps the device would
-actually hit. Watching them is what produced two of the rules in the design
-doc — the pivot header does not crossfade, and centred text dips rather than
-dissolving.
+actually hit. Watching them produced two of the rules now recorded in the design
+system — the [pivot header](design/system/components/pivot-header.md) does not
+crossfade, and [centred text dips](design/system/guidelines/text-in-motion.md)
+rather than dissolving.
 
 | Pivot — `music → playlists` | Cover Flow flick |
 |---|---|
@@ -48,7 +70,8 @@ dissolving.
 640x480 (Miyoo Mini, RG35XX), 1024x768 (TrimUI Brick), 720x720 (RG CubeXX,
 RGB30), 1280x720 (TrimUI Smart Pro). Aspect ratio selects the layout family;
 spatial metrics scale linearly while type scales at ~55% of that rate, so
-bigger panels show more content rather than the same content enlarged.
+bigger panels show more content rather than the same content enlarged. The rule
+is [`foundations/scaling`](design/system/foundations/scaling.md).
 
 | | |
 |---|---|
@@ -69,7 +92,7 @@ headlessly to PNG, and diffed. The same approach carries into the C
 implementation as golden-image tests and a WAV audio sink, so hardware is only
 needed for latency, button feel, and battery.
 
-See [docs/04-verification.md](docs/04-verification.md).
+See [`docs/verification/`](docs/verification/index.md).
 
 ## License
 

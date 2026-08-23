@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pivot header</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<body class="pm-demo">
+<h1 class="pm-demo__title">Pivot header</h1>
+<div class="pm-screen">
+  <nav class="pm-pivot">
+    <span class="pm-pivot__word pm-pivot__word--active">music</span>
+    <span class="pm-pivot__word">playlists</span>
+    <span class="pm-pivot__word">settings</span>
+  </nav>
+</div>
+<p class="pm-demo__note">Mid-slide, the active word fades out while the next fades in;
+the row translates left by one word plus the gap.</p>
+<div class="pm-screen">
+  <nav class="pm-pivot pm-pivot--sliding">
+    <span class="pm-pivot__word pm-pivot__word--leaving">music</span>
+    <span class="pm-pivot__word pm-pivot__word--entering">playlists</span>
+    <span class="pm-pivot__word">settings</span>
+  </nav>
+</div>
+</body>

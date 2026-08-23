@@ -1,0 +1,85 @@
+/* Generated projection of the foundation tokens. Do not hand-edit.
+   Source of truth is the `tokens` frontmatter on each foundation concept;
+   token path a.b becomes the custom property --a-b. */
+:root {
+  /* colors */
+  --colors-bg: #0A0A0C;
+  --colors-bg-raised: #141418;
+  --colors-hairline: rgba(255, 255, 255, 0.11);
+  --colors-text-1: #FFFFFF;
+  --colors-text-2: rgba(255, 255, 255, 0.55);
+  --colors-text-3: rgba(255, 255, 255, 0.30);
+  --colors-text-4: rgba(255, 255, 255, 0.15);
+  --colors-selection-bg: rgba(255, 255, 255, 0.06);
+  --colors-accent: #F0900A;
+  --colors-accent-dim: rgba(240, 144, 10, 0.35);
+  --colors-battery-low: #E51400;
+  /* accents */
+  --accents-orange: #F0900A;
+  --accents-magenta: #D80073;
+  --accents-green: #8CBF26;
+  --accents-blue: #1BA1E2;
+  --accents-red: #E51400;
+  --accents-ipod: #6C98D6;
+  /* font */
+  --font-family: Selawik, 'Segoe UI', system-ui, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-semilight: 350;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  /* type */
+  --type-pivot: 66px;
+  --type-hero: 40px;
+  --type-title: 26px;
+  --type-item: 21px;
+  --type-item-sub: 14px;
+  --type-label: 13px;
+  --type-micro: 12px;
+  /* tracking */
+  --tracking-micro: 2px;
+  /* spacing */
+  --spacing-margin: 28px;
+  --spacing-gap-xs: 4px;
+  --spacing-gap-sm: 8px;
+  --spacing-gap-md: 14px;
+  --spacing-gap-lg: 20px;
+  --spacing-gap-xl: 28px;
+  --spacing-row-standard: 46px;
+  --spacing-row-compact: 34px;
+  --spacing-gutter-track-number: 34px;
+  /* radius */
+  --radius-hairline: 2px;
+  --radius-card: 3px;
+  --radius-art: 4px;
+  --radius-pill: 999px;
+  /* size */
+  --size-art-thumb: 76px;
+  --size-art-tile: 96px;
+  --size-art-inline: 112px;
+  --size-art-panel: 196px;
+  --size-art-hero: 228px;
+  --size-art-flow: 190px;
+  --size-bar-selection: 3px;
+  --size-bar-progress: 3px;
+  /* motion */
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-dur-pivot: 330ms;
+  --motion-dur-drilldown: 270ms;
+  --motion-dur-flick: 370ms;
+  --motion-dur-open: 270ms;
+  --motion-dur-panel-fade: 120ms;
+  --motion-dur-backdrop: 250ms;
+  --motion-marquee-dwell: 1200ms;
+  /* scale */
+  --scale-reference-width: 640;
+  --scale-reference-height: 480;
+  --scale-type-damping: 0.55;
+  --scale-type-max: 1.45;
+  /* layout */
+  --layout-split-standard: 0.58;
+  --layout-split-wide: 0.52;
+  --layout-aspect-square-max: 1.12;
+  --layout-aspect-wide-min: 1.55;
+  --layout-fps-cap: 30;
+}

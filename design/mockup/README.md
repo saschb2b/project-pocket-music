@@ -39,6 +39,10 @@ Selawik, which is metric-compatible, so layouts transfer unchanged.
 | `pmui/gallery.py` | Cover Flow, lock screen, queue |
 | `motion.py` | transition studies, easing curves, GIF/WebP export |
 
+The values in `pmui/theme.py` are the renderer's copy of the design system's
+tokens. The canonical definition is the ODSF bundle at `../system/`; the two are
+kept in sync by hand until the C implementation consumes the bundle directly.
+
 ## Constraints it respects
 
 Nothing here uses an effect the device renderer could not do. Blurs are
@@ -55,4 +59,4 @@ opaque.
 
 Album art is derived from a SHA-256 of `"artist/album"`, so renders are
 byte-identical across machines. This is what allows the PNGs to be used as
-golden images — see [../../docs/04-verification.md](../../docs/04-verification.md).
+golden images — see [../../docs/verification/golden-images.md](../../docs/verification/golden-images.md).

@@ -1,0 +1,3 @@
+## 2026-08-23
+* **Creation**: Restructured the five narrative design documents into an OKF v0.2 bundle of 30 concepts across platforms, devices, architecture, packaging, verification, decisions and references. Facts were carried across unchanged; the design-language document moved to the ODSF bundle at `design/system/` rather than into this bundle, because it is design knowledge an agent builds from rather than engineering knowledge it reads.
+* **Creation**: Recorded the decisions taken in the 2026-08-23 session: PortMaster on ROCKNIX as first shipping target, and a design-only phase until the design settles.
