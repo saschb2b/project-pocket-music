@@ -20,7 +20,7 @@ a PortMaster port on ROCKNIX.
 - [ ] Search, settings, songs list, empty/scanning states
 - [ ] Cross-compile toolchain
 - [ ] Software renderer, audio pipeline, library scanner
-- [ ] PortMaster port
+- [ ] PortMaster port — [submission path documented](docs/publishing/portmaster-submission.md)
 
 ## How this repo is organised
 
@@ -29,7 +29,7 @@ bundles written for an agent to navigate, in formats designed for exactly that.
 
 | Path | What it is |
 |---|---|
-| [`docs/`](docs/index.md) | An [OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog) v0.2 bundle. Thirty concepts: platforms, device budgets, architecture layers, packaging targets, verification procedures, and the decisions taken. |
+| [`docs/`](docs/index.md) | An [OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog) v0.2 bundle. Thirty-six concepts: platforms, device budgets, architecture layers, packaging targets, publishing and submission, verification procedures, and the decisions taken. |
 | [`design/system/`](design/system/index.md) | An [ODSF](https://github.com/saschb2b/Open-Design-System-Format) v0.2 bundle. Seventeen concepts carrying the token model, plus self-rendering HTML examples and the `styles/tokens.css` projection. |
 | [`design/mockup/`](design/mockup/README.md) | The Python renderer that produces the screens and motion studies. |
 | [`design/out/`](design/out) | Rendered PNGs and animated transition studies. |
@@ -44,6 +44,23 @@ node okf-validate.mjs docs --strict --drift
 
 Engineering knowledge is plain OKF; design knowledge an agent builds UI from is
 ODSF. That split is why they are two bundles rather than one.
+
+## Getting it onto a device
+
+Nothing is shippable yet. When it is, there are two channels, both documented in
+[`docs/publishing/`](docs/publishing/index.md):
+
+- **Sideload.** Drop `pocketmusic.zip` into your firmware's PortMaster
+  autoinstall folder (`/roms/ports/PortMaster/autoinstall/` on ROCKNIX,
+  AmberELEC and ArkOS; `/mmc/MUOS/PortMaster/autoinstall/` on muOS) and run
+  PortMaster. No catalogue acceptance needed.
+- **PortMaster catalogue.** A pull request to
+  [PortMaster-New](https://github.com/PortsMaster/PortMaster-New), after which
+  it installs from inside the PortMaster app on every supported firmware.
+
+PortMaster does accept non-game applications despite its guidelines describing
+only games — [GMU, the incumbent handheld music player, ships there
+today](docs/references/gmu-port.md) under the `other` genre.
 
 ## Screens
 

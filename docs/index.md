@@ -36,6 +36,12 @@ separate ODSF bundle at `design/system/`.
 * [PortMaster port](packaging/portmaster-port.md) - The package layout, launch script contract and port.json metadata for shipping through PortMaster.
 * [MinUI pak](packaging/minui-pak.md) - The .pak folder layout and launch.sh contract for shipping as a MinUI tool.
 
+# Publishing
+* [PortMaster submission](publishing/portmaster-submission.md) - Getting a port merged into the PortMaster catalogue, from fork to crew review.
+* [Sideloading](publishing/sideloading.md) - How anyone installs a build before, or without, catalogue acceptance.
+* [MinUI distribution](publishing/minui-distribution.md) - There is no MinUI catalogue; paks are published as archives users unzip onto the card.
+* [Release checklist](publishing/release-checklist.md) - What must be true before a build is published anywhere.
+
 # Verification
 * [Headless rendering](verification/headless-rendering.md) - Render a scripted input tour to a numbered PNG sequence with no window and no device.
 * [Golden images](verification/golden-images.md) - Committed frame renders diffed on every change, per device profile, so a layout regression fails a pull request instead of a squint.
