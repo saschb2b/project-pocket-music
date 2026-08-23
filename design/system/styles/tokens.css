@@ -18,6 +18,9 @@
   --colors-scrim-hud: rgba(9, 9, 11, 0.97);
   --colors-scrim-overlay: rgba(8, 8, 10, 0.84);
   --colors-art-placeholder: #141418;
+  --colors-error: #E51400;
+  --colors-scrim-modal: rgba(6, 6, 8, 0.59);
+  --colors-sheet-bg: #101014;
   /* accents — color */
   --accents-orange: #F0900A;
   --accents-magenta: #D80073;
@@ -35,6 +38,9 @@
   --motion-dur-panel-fade: 120ms;
   --motion-dur-backdrop: 250ms;
   --motion-marquee-dwell: 1200ms;
+  --motion-dur-sheet: 160ms;
+  --motion-marquee-speed: 34px/s;
+  --motion-seek-hold: 400ms;
   /* scale — scaling */
   --scale-reference-width: 640;
   --scale-reference-height: 480;
@@ -77,6 +83,7 @@
   --size-jump-overlay: 150px;
   --size-fav-badge: 13px;
   --size-volume-hud: 58px;
+  --size-sheet-max-width: 360px;
   /* font — typography */
   --font-family: Selawik, 'Segoe UI', system-ui, sans-serif;
   --font-weight-light: 300;

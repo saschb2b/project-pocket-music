@@ -22,6 +22,9 @@ tokens:
     dur-panel-fade: "120ms"
     dur-backdrop: "250ms"
     marquee-dwell: "1200ms"
+    dur-sheet: "160ms"
+    marquee-speed: "34px/s"
+    seek-hold: "400ms"
 ---
 
 Motion is budgeted, not assumed. The floor device caps animation at 30 fps over

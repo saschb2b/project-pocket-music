@@ -214,3 +214,20 @@ FAVOURITES = {"Nightcall", "Roads", "Teardrop", "Kiara", "Eple",
 
 def is_favourite(track):
     return track.title in FAVOURITES
+
+
+def playlist_tracks(name="Late Drive", n=9):
+    """Concrete contents for a playlist, drawn deterministically from the library."""
+    rows = all_tracks()
+    step = max(1, len(rows) // n)
+    return [rows[(i * step + 3) % len(rows)] for i in range(n)]
+
+
+SORT_MODES = [("Title", True), ("Artist", False), ("Album", False),
+              ("Recently added", False), ("Duration", False)]
+
+SLEEP_OPTIONS = [("Off", True), ("15 minutes", False), ("30 minutes", False),
+                 ("1 hour", False), ("End of album", False)]
+
+# Tracks the scanner indexed but the decoder refuses. A real library has these.
+UNPLAYABLE = {"Two Hearts in 3/4 Time", "Polaris"}

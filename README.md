@@ -16,10 +16,11 @@ a PortMaster port on ROCKNIX.
 
 - [x] Platform survey, architecture, verification strategy — [`docs/`](docs/index.md)
 - [x] Design system: tokens, components, patterns, guidelines — [`design/system/`](design/system/index.md)
-- [x] Fourteen screens, four motion studies, four panel geometries
+- [x] Twenty-three screens, four motion studies, four panel geometries
 - [x] Search, settings, songs list, empty and scanning states
 - [x] Favourites, volume HUD, input map, missing-art placeholder
-- [ ] Shuffle/repeat semantics, playlist editing, sorting, error states
+- [x] Playback order, playlist editing, sorting, sleep timer, error states
+- [x] Non-goals recorded, so exclusions are decisions not oversights
 - [ ] Cross-compile toolchain
 - [ ] Software renderer, audio pipeline, library scanner
 - [ ] PortMaster port — [submission path documented](docs/publishing/portmaster-submission.md)
@@ -31,8 +32,8 @@ bundles written for an agent to navigate, in formats designed for exactly that.
 
 | Path | What it is |
 |---|---|
-| [`docs/`](docs/index.md) | An [OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog) v0.2 bundle. Thirty-six concepts: platforms, device budgets, architecture layers, packaging targets, publishing and submission, verification procedures, and the decisions taken. |
-| [`design/system/`](design/system/index.md) | An [ODSF](https://github.com/saschb2b/Open-Design-System-Format) v0.2 bundle. Seventeen concepts carrying the token model, plus self-rendering HTML examples and the `styles/tokens.css` projection. |
+| [`docs/`](docs/index.md) | An [OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog) v0.2 bundle. Thirty-nine concepts: platforms, device budgets, architecture layers, packaging targets, publishing and submission, verification procedures, and the decisions taken. |
+| [`design/system/`](design/system/index.md) | An [ODSF](https://github.com/saschb2b/Open-Design-System-Format) v0.2 bundle. Thirty-three concepts carrying the token model, plus self-rendering HTML examples and the `styles/tokens.css` projection. |
 | [`design/mockup/`](design/mockup/README.md) | The Python renderer that produces the screens and motion studies. |
 | [`design/out/`](design/out) | Rendered PNGs and animated transition studies. |
 
@@ -93,6 +94,13 @@ cover — deliberately flat and typographic, so missing art stays visibly missin
 rather than being papered over with a generated image:
 
 ![Favourites, volume and art placeholder](design/out/sheet-favourites.png)
+
+Choosing, editing and failing. Sort, sleep timer and add-to-playlist are one
+[option sheet](design/system/components/option-sheet.md) rather than three
+pickers — and it distinguishes *where the cursor is* from *what is currently
+set*, which a tick doubling as a cursor cannot express:
+
+![Option sheets, playlist editing and errors](design/out/sheet-manage.png)
 
 ## Motion
 

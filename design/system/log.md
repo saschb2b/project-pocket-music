@@ -1,4 +1,9 @@
 ## 2026-08-23
+* **Creation**: Added `components/option-sheet`, shared by sort, sleep timer and add-to-playlist rather than three bespoke pickers, plus `patterns/playlist-editing` and `guidelines/error-states`.
+* **Creation**: Three behaviours — `playback-order` finally defines what shuffle and repeat do to a queue, `marquee` bounds long-label scrolling to the selected row, `seeking` gives the shoulders tap-to-skip and hold-to-scrub.
+* **Update**: Seven new foundation tokens for sheet, error colour, and marquee/seek timings.
+
+## 2026-08-23
 * **Creation**: Added `behaviors/input-map`, the bundle's first Behavior concept, plus `components/favourite` and `components/volume-hud`.
 * **Update**: `components/art-card` now specifies the missing-art placeholder. A real library has albums with no cover, and every screen that draws art has to survive them.
 * **Update**: `components/button-legend` corrected. It implied fixed A/B/X/Y labels; SDL reports the bottom face button as A on every device but vendors print different letters on it, so chips must render device labels resolved at runtime.

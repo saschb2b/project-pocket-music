@@ -323,6 +323,9 @@ SCREENS = {
     **UTILITY,
 }
 
+from .manage import MANAGE  # noqa: E402  (imports screens, so registered late)
+SCREENS.update(MANAGE)
+
 
 def _favourites_panel(c, x, y):
     """The auto-playlist has no cover and no editable identity; it has a count."""

@@ -1,4 +1,7 @@
 ## 2026-08-23
+* **Creation**: Added `non-goals`, splitting excluded features into never and not-yet so the exclusions are decisions rather than oversights.
+
+## 2026-08-23
 * **Creation**: Added `architecture/album-art` (sources, cache, non-square art, and the no-art path) and `architecture/input` (SDL logical buttons versus printed labels, where the mapping comes from per packaging target, and why volume cannot be assumed).
 
 ## 2026-08-23

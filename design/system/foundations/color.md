@@ -28,6 +28,9 @@ tokens:
     scrim-hud: "rgba(9, 9, 11, 0.97)"
     scrim-overlay: "rgba(8, 8, 10, 0.84)"
     art-placeholder: "#141418"
+    error: "#E51400"
+    scrim-modal: "rgba(6, 6, 8, 0.59)"
+    sheet-bg: "#101014"
   accents:
     orange: "#F0900A"
     magenta: "#D80073"

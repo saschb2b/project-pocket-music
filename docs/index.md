@@ -13,6 +13,8 @@ separate ODSF bundle at `design/system/`.
 * [C99 with software rendering](decisions/c99-software-rendering.md) - Write in C99 and draw into an application-owned surface, because that is the only combination that spans SDL 1.2 devices, SDL2 devices and a headless harness.
 * [Design-only phase](decisions/design-only-phase.md) - Settle the design in the mockup renderer before writing any C, so no toolchain is on the critical path.
 
+* [Non-goals](non-goals.md) - What Pocket Music deliberately will not do, and which of those are "not yet" rather than "never".
+
 # Platforms
 * [MinUI](platforms/minui.md) - Minimal handheld launcher whose applications are .pak folders, spanning both SDL 1.2 and SDL2 devices.
 * [PortMaster](platforms/portmaster.md) - The distribution channel for six handheld firmwares, supplying the SDL2 runtime and controller configuration a port would otherwise ship itself.

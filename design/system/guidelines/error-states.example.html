@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Error states</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/components.css">
+<body class="pm-demo">
+<h1 class="pm-demo__title">Error states</h1>
+<p class="pm-demo__note">One bad file gets one row, not a screen.</p>
+<div class="pm-screen">
+  <ul class="pm-list">
+    <li class="pm-row pm-row--compact"><span class="pm-row__label">Le Voyage de P&eacute;n&eacute;lope</span><span class="pm-row__meta">3:10</span></li>
+    <li class="pm-row pm-row--compact pm-row--dead"><span class="pm-row__label">Polaris</span><span class="pm-row__meta pm-row__meta--error">unplayable</span></li>
+  </ul>
+</div>
+<p class="pm-demo__note">The folder is gone. Note what still works.</p>
+<div class="pm-screen">
+  <div class="pm-microcap pm-microcap--error">Can't read the music folder</div>
+  <h2 class="pm-empty__head">The card may have been removed</h2>
+  <div class="pm-empty__path pm-empty__path--fact">/roms/music</div>
+  <p class="pm-empty__note">Your library is still indexed, so browsing works.<br>
+    Playback will fail until the folder is readable again.</p>
+  <p class="pm-empty__invite">Reseat the card, then retry.</p>
+</div>
+</body>

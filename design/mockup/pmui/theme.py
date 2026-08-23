@@ -18,6 +18,7 @@ PALETTE = {
     "text_4":    (255, 255, 255, 38),    # ghost / cropped pivot
     "accent":    (240, 144, 10),         # Zune orange
     "accent_dim":(240, 144, 10, 90),
+    "error":     (229, 20, 0),
 }
 
 # Selectable accents, all drawn from the Zune / iPod lineage.

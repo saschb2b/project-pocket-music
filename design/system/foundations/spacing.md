@@ -44,6 +44,7 @@ tokens:
     jump-overlay: "150px"
     fav-badge: "13px"
     volume-hud: "58px"
+    sheet-max-width: "360px"
 ---
 
 All values are authored at 640x480 and scale **linearly** with the panel, unlike
